@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hirova – Hire Smarter. Grow Faster.</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0412;--card:#1a0b2c;--line:#3b1b57;--tx:#f5eefc;--mut:#a897bd;--c1:#220e3a;--c2:#150822;--soft:#2d1647;--deep:#12061f;--s1:#1d0a31;--s2:#12061f;--g1:#2a0f45;--g2:#3a0f3d;--coral:#ff6b57;--pink:#ff4d8d;--cyan:#22d3c5;--vio:#8b5cf6;--grn:#2fe08a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--tx);font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:14px}
+body{background:radial-gradient(circle at 70% 0,var(--g1) 0,transparent 45%),radial-gradient(circle at 0 100%,var(--g2) 0,transparent 40%),var(--bg);min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,var(--s1),var(--s2));border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:30;overflow-y:auto}
+.logo{text-align:center;margin-bottom:18px}
+.logo svg{width:70px;height:70px;filter:drop-shadow(0 0 12px var(--coral))}
+.logo b{display:block;font-size:30px;letter-spacing:.5px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;margin-bottom:4px;border-radius:14px;color:var(--tx);text-align:left;transition:.2s}
+nav button i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--soft);font-size:15px}
+nav button:hover{background:var(--soft)}
+nav button.on{background:linear-gradient(90deg,#ff7a5c,#e8555f);box-shadow:0 0 22px #ff6b5766}
+nav button.on i{background:#ffffff33}
+.bd{margin-left:auto;background:var(--coral);border-radius:99px;font-size:11px;padding:2px 7px}
+.copilot{margin-top:auto;border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;overflow:hidden}
+.copilot p{font-size:12px;color:var(--mut);margin:4px 0 10px;max-width:100px}
+.copilot .bot{position:absolute;right:6px;top:10px;font-size:54px;animation:fl 3s ease-in-out infinite}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:12px;background:linear-gradient(90deg,#ff7a5c,#ff5a6e);font-weight:600;box-shadow:0 0 18px #ff6b5755;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 28px #ff6b57aa}
+main{padding:20px 22px 0;min-width:0;position:relative}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.menu{display:none;width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px}
+.search{flex:1;max-width:580px;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 60%,transparent)}
+.search input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:inherit;outline:0}
+.tools{margin-left:auto;display:flex;gap:10px;align-items:center}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.ic em{position:absolute;top:-4px;right:-4px;background:var(--pink);font-size:10px;font-style:normal;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:250px;position:relative}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1}
+.g{background:linear-gradient(90deg,var(--coral),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:21px;margin:8px 0}
+.hero p{color:var(--mut);margin-bottom:18px}
+.art{height:260px;width:100%}
+.art .ring{transform-origin:center;transform-box:fill-box;animation:spin 14s linear infinite}
+.art .c{animation:fl 4s ease-in-out infinite}
+.art .c:nth-of-type(2n){animation-delay:-1.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grid{display:grid;gap:14px;margin-bottom:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:1fr 1.15fr .95fr}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px;background:linear-gradient(145deg,var(--c1),var(--c2));position:relative;overflow:hidden;min-width:0;transition:.25s}
+.card:hover{border-color:#7b3fb0;box-shadow:0 0 24px #8b5cf633}
+.stat{display:flex;gap:14px;align-items:center;padding-bottom:6px}
+.stat .bx{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:24px;flex:none}
+.stat small{color:var(--tx)}
+.stat strong{display:block;font-size:28px;line-height:1.2}
+.up{color:var(--grn);font-size:12px;font-weight:600}
+.stat svg{position:absolute;right:0;bottom:0;width:55%;height:60px}
+.h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.h b{font-size:15px}
+.h a,.sel{font-size:12px;color:var(--mut);cursor:pointer}
+.sel{border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+.pipe{display:flex;gap:14px;align-items:center}
+.pipe svg{width:140px;flex:none}
+.pipe ul{list-style:none;flex:1}
+.pipe li{display:flex;align-items:center;gap:8px;padding:6px 0}
+.pipe li span{width:11px;height:11px;border-radius:50%}
+.pipe li b{margin-left:auto}
+.seg{display:flex;background:var(--deep);border-radius:99px;padding:3px}
+.seg button{padding:3px 12px;border-radius:99px;font-size:12px;color:var(--mut)}
+.seg button.on{background:var(--coral);color:#fff}
+#chart{width:100%;height:210px;display:block}
+.chip{position:absolute;right:16%;top:76px;border:1px solid var(--cyan);border-radius:12px;padding:6px 12px;background:#0d2a35aa;font-size:12px}
+.chip b{color:var(--cyan);font-size:17px;display:block}
+.sk{display:grid;grid-template-columns:28px 78px 1fr 42px;align-items:center;gap:8px;padding:8px 0}
+.sk div{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}
+.sk div i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.sk b{text-align:right;font-size:13px}
+.cd{display:flex;align-items:center;gap:12px;padding:9px 0}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c9a0ff,#6b3fd0);flex:none}
+.cd small{color:var(--mut);margin-left:auto}
+.tag{padding:5px 12px;border-radius:99px;font-size:12px;min-width:84px;text-align:center}
+.t1{background:#0f6b55}.t2{background:#5b3fd6}.t3{background:#c0473f}.t4{background:#3a2a52}
+.match{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donut{width:120px;height:120px;position:relative;flex:none}
+.donut div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut b{font-size:24px}
+.match ul{list-style:none;font-size:13px;flex:1;min-width:150px}
+.match li{padding:3px 0}
+.chipai{width:90px;height:90px;border-radius:20px;background:linear-gradient(135deg,#1d4ed8,#8b5cf6);display:grid;place-items:center;font-weight:800;font-size:26px;box-shadow:0 0 36px #22d3ee88;transform:rotate(-12deg);animation:fl 3.5s ease-in-out infinite}
+.iv{display:flex;align-items:center;gap:12px;padding:9px 0}
+.iv .d{width:42px;text-align:center;background:var(--soft);border-radius:10px;padding:4px;font-weight:700;line-height:1.1}
+.iv .d small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.iv span{margin-left:auto;font-size:12px;color:var(--mut)}
+.join{background:var(--vio);padding:5px 14px;border-radius:9px;font-size:12px}
+.foot{position:relative;height:110px;margin:6px -22px 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;color:var(--mut)}
+.foot svg{position:absolute;inset:0;width:100%;height:100%}
+.foot span{position:relative}
+.foot b{color:var(--tx)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,80px);background:var(--card);border:1px solid var(--cyan);padding:10px 18px;border-radius:12px;transition:.3s;z-index:60}
+.toast.on{transform:translate(-50%,0)}
+.scrim{display:none}
+@media (max-width:1200px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.g3>:last-child{grid-column:1/-1}}
+@media (max-width:860px){
+.app{grid-template-columns:1fr}
+aside{position:fixed;left:0;top:0;width:250px;transform:translateX(-105%);transition:.3s;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+aside.open{transform:none}
+.scrim.on{display:block;position:fixed;inset:0;background:#0009;z-index:25}
+.menu{display:block}
+main{padding:14px 14px 0}
+.hero{grid-template-columns:1fr;min-height:0}
+.art{height:200px;order:-1}
+.foot{margin:6px -14px 0}
+.g3{grid-template-columns:1fr}.g3>:last-child{grid-column:auto}
+}
+@media (max-width:520px){.g4{grid-template-columns:1fr}.search{padding:10px 14px}.ic.hide{display:none}.pipe{flex-direction:column;align-items:stretch}.pipe svg{margin:auto}.chip{right:6%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+.copilot .bot{color:var(--cyan)}.copilot .bot .i{width:1em;height:1em;stroke-width:1.3}
+.stat .bx .i{width:28px;height:28px}
+.h .i{color:var(--coral)}
+.sk .i{width:22px;height:22px}
+[hidden]{display:none!important}
+#page{padding-bottom:30px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500;font-size:12px}
+.in{background:var(--deep);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit;min-width:0;flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sm{padding:5px 12px;border-radius:9px;font-size:12px;background:var(--soft)}.sm:hover{background:var(--vio)}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.mt .card strong{display:block;font-size:26px}.mt small{color:var(--mut)}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;margin-bottom:12px}
+.bb{max-width:80%;padding:9px 14px;border-radius:14px;background:var(--soft)}.bb.me{align-self:flex-end;background:linear-gradient(90deg,#ff7a5c,#ff5a6e)}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.tg input{width:20px;height:20px;accent-color:var(--coral)}
+@media (max-width:520px){.ic{width:38px;height:38px}.tools{gap:6px}.top{gap:8px}.menu{width:38px;height:38px}.search{padding:9px 12px;gap:6px}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f0fb;--card:#fff;--line:#e2d6f0;--tx:#1f1033;--mut:#6f5f88;--c1:#fff;--c2:#f7f1fd;--soft:#efe5f9;--deep:#f3ecfa;--s1:#fff;--s2:#f6effc;--g1:#e9d9fb;--g2:#fbd9e6}
+body,.card,aside,.search,.ic{transition:background .4s,color .4s,border-color .4s}
+.tag,.btn,.join,nav button.on{color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#page.in>*{animation:up .5s both}#page.in>*:nth-child(2){animation-delay:.08s}#page.in>*:nth-child(3){animation-delay:.16s}#page.in>*:nth-child(4){animation-delay:.24s}
+.pghd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 16px}.pghd h1{font-size:24px}.pghd p{color:var(--mut)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:14px}
+.cg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.pb{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px}.pb i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--coral),var(--pink));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.ch{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--soft);font-size:11px;margin:6px 6px 0 0}
+.mut{color:var(--mut)}
+.av2{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.fl button{padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);transition:.2s}.fl button.on{background:linear-gradient(90deg,#ff7a5c,#ff5a6e);border-color:transparent;color:#fff}
+.card:has(.jb-x){}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.board h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kc{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px;animation:up .4s both}
+.tl{position:relative;padding-left:24px}.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--coral),var(--cyan))}
+.tli{position:relative;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0}.tli:before{content:"";position:absolute;left:-22px;width:12px;height:12px;border-radius:50%;background:var(--coral);animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #ff6b5788}100%{box-shadow:0 0 0 10px #ff6b5700}}
+.bars{display:flex;gap:12px;align-items:flex-end;height:210px}.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.bar i{width:70%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--pink),var(--vio));height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}.bar small{color:var(--mut)}
+.msgw{display:grid;grid-template-columns:270px 1fr;gap:14px;min-height:420px}
+.tlst button{display:flex;gap:10px;align-items:center;width:100%;padding:10px;border-radius:14px;text-align:left;transition:.2s}.tlst button.on,.tlst button:hover{background:var(--soft)}
+.tlst small{display:block;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{40%{transform:translateY(-5px)}}
+.sw{position:relative;width:46px;height:26px;flex:none}.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;z-index:1}.sw span{position:absolute;inset:0;border-radius:99px;background:var(--soft);transition:.3s}.sw span:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}.sw input:checked+span{background:var(--coral)}.sw input:checked+span:after{transform:translateX(20px)}
+.sug{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sm:disabled{opacity:.4;cursor:default}
+.empty{text-align:center;color:var(--mut);padding:30px}
+@media(max-width:860px){.msgw{grid-template-columns:1fr}.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 010 7M19 14.5c2 .7 3 2.5 3 5.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="i-ts" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10h6M11 10v7M16 14c0-1 3-1 3 0s-3 1-3 2.5 3 1.5 3 .5"/></symbol>
+<symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 8v8"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 11-10-10 7 7 0 0010 10z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+</defs></svg>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+<aside id="side">
+ <div class="logo"><svg viewBox="0 0 80 80"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff6b57"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs><circle cx="34" cy="34" r="26" fill="none" stroke="url(#lg)" stroke-width="7"/><circle cx="34" cy="28" r="8" fill="#fff"/><path d="M19 48c3-10 27-10 30 0" fill="#fff"/><path d="M54 54l18 18" stroke="#22d3c5" stroke-width="8" stroke-linecap="round"/></svg><b>Hirova</b></div>
+ <nav id="nav"></nav>
+ <div class="copilot"><b>AI Recruiting<br>Copilot</b><div class="bot"><svg class='i'><use href='#i-bot'/></svg></div><p>How can I help you today?</p><button class="btn" data-go="ai">Ask Now</button></div>
+</aside>
+<main>
+ <div class="top">
+  <button class="menu" id="mb" aria-label="Menu"><svg class='i'><use href='#i-menu'/></svg></button>
+  <label class="search"><svg class='i'><use href='#i-search'/></svg><input placeholder="Search candidates, jobs, or skills…" aria-label="Search"></label>
+  <div class="tools"><button class="ic" data-go="messages"><svg class='i'><use href='#i-bell'/></svg><em>5</em></button><button class="ic" id="tbtn" aria-label="Toggle theme"><svg class='i'><use href='#i-sun'/></svg></button><button class="ic" data-go="settings"><svg class='i'><use href='#i-user'/></svg></button></div>
+ </div>
+ <div id="dash">
+<section class="hero">
+  <div>
+   <h1>Welcome to <span class="g">Hirova</span></h1>
+   <h2>Hire Smarter. Grow Faster.</h2>
+   <p><svg class='i'><use href='#i-spark'/></svg> AI-powered recruitment, built for the future.</p>
+   <button class="btn" data-go="jobs">Explore Features →</button>
+  </div>
+  <svg class="art" viewBox="0 0 520 260" aria-hidden="true">
+   <defs><radialGradient id="gl"><stop offset="0" stop-color="#7c5cff" stop-opacity=".9"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient>
+   <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ff6b57"/><stop offset=".5" stop-color="#ff4d8d"/><stop offset="1" stop-color="#22d3c5"/></linearGradient>
+   <linearGradient id="pc" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2b1b5e"/><stop offset="1" stop-color="#4a2a8a"/></linearGradient></defs>
+   <ellipse cx="270" cy="200" rx="230" ry="42" fill="none" stroke="url(#rg)" stroke-width="3" class="ring" opacity=".9"/>
+   <ellipse cx="270" cy="205" rx="170" ry="30" fill="none" stroke="url(#rg)" stroke-width="5" opacity=".8"/>
+   <ellipse cx="270" cy="200" rx="110" ry="20" fill="#2a0f4a" stroke="#ff6b57" stroke-width="2"/>
+   <circle cx="270" cy="105" r="95" fill="url(#gl)"/>
+   <circle cx="270" cy="105" r="70" fill="#1a0f4a" stroke="#6d6bff" stroke-width="8"/>
+   <circle cx="270" cy="88" r="22" fill="#a78bfa"/><path d="M228 140c8-34 76-34 84 0z" fill="#8b5cf6"/>
+   <path d="M322 156l60 66" stroke="#111" stroke-width="16" stroke-linecap="round"/>
+   <g class="c"><rect x="70" y="80" width="60" height="78" rx="8" fill="url(#pc)" stroke="#8b5cf6"/><circle cx="100" cy="106" r="10" fill="#a78bfa"/><path d="M82 126h36M82 136h36" stroke="#c4b5fd" stroke-width="3"/></g>
+   <g class="c"><rect x="150" y="30" width="60" height="78" rx="8" fill="url(#pc)" stroke="#8b5cf6"/><circle cx="180" cy="56" r="10" fill="#a78bfa"/><path d="M162 76h36M162 86h36" stroke="#c4b5fd" stroke-width="3"/></g>
+   <g class="c"><rect x="380" y="20" width="60" height="78" rx="8" fill="url(#pc)" stroke="#22d3c5"/><circle cx="410" cy="46" r="10" fill="#67e8f9"/><path d="M392 66h36M392 76h36" stroke="#c4b5fd" stroke-width="3"/></g>
+   <g class="c"><rect x="450" y="80" width="56" height="74" rx="8" fill="url(#pc)" stroke="#22d3c5"/><circle cx="478" cy="104" r="9" fill="#67e8f9"/><path d="M462 122h32M462 132h32" stroke="#c4b5fd" stroke-width="3"/></g>
+  </svg>
+ </section>
+ <div class="grid g4" id="stats"></div>
+ <div class="grid g3">
+  <div class="card"><div class="h"><b><svg class='i'><use href='#i-chart'/></svg> Hiring Pipeline</b><button class="sel" id="range">Last 6 Months <svg class='i'><use href='#i-chev'/></svg></button></div>
+   <div class="pipe"><svg viewBox="0 0 140 150"><defs><linearGradient id="f1" x1="0" x2="1"><stop offset="0" stop-color="#ff6b57"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient><linearGradient id="f2" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#c084fc"/></linearGradient><linearGradient id="f3" x1="0" x2="1"><stop offset="0" stop-color="#22d3c5"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs>
+    <path d="M4 6h132l-8 32H12z" fill="url(#f1)"/><path d="M12 42h116l-10 30H22z" fill="url(#f2)"/><path d="M22 76h96l-8 24H30z" fill="url(#f3)"/><path d="M30 104h80l-8 22H38z" fill="#2dd4bf"/><path d="M38 130h64l-14 18H52z" fill="#ff7a8c"/></svg>
+    <ul id="pipe"></ul></div></div>
+  <div class="card"><div class="h"><b><svg class='i'><use href='#i-trend'/></svg> Analytics Overview</b><div class="seg" id="seg"><button>7D</button><button class="on">30D</button><button>1Y</button></div></div>
+   <svg id="chart" viewBox="0 0 520 210" preserveAspectRatio="none"></svg><div class="chip"><b>↗ +32%</b>Growth</div></div>
+  <div class="card"><div class="h"><b><svg class='i'><use href='#i-star'/></svg> Top Skills in Demand</b><a data-go="analytics">View All →</a></div><div id="skills"></div></div>
+ </div>
+ <div class="grid g3">
+  <div class="card"><div class="h"><b><svg class='i'><use href='#i-users'/></svg> Recent Candidates</b><a data-go="candidates">View All →</a></div><div id="cands"></div></div>
+  <div class="card"><div class="h"><b>AI Talent Match <svg class='i'><use href='#i-spark'/></svg></b></div><p style="color:var(--mut);font-size:12px;margin-bottom:10px">Find the perfect candidates with AI-powered matching.</p>
+   <div class="match"><div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" style="stroke:var(--soft)" stroke-width="9"/><circle id="dn" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.6s ease"/></svg><div><b>94%</b><small style="color:var(--mut)">Match Score</small></div></div>
+   <ul><li><span style="color:var(--grn)">●</span> React Experience</li><li><span style="color:var(--grn)">●</span> 3+ Years Experience</li><li><span style="color:var(--grn)">●</span> Remote Ready</li><li><span style="color:var(--pink)">●</span> AWS Experience</li></ul><div class="chipai">AI</div></div>
+   <button class="btn" style="margin-top:12px;font-size:12px" data-go="candidates">View Matched Candidates →</button></div>
+  <div class="card"><div class="h"><b><svg class='i'><use href='#i-cal'/></svg> Upcoming Interviews</b><a data-go="interviews">View Calendar →</a></div><div id="ivs"></div></div>
+ </div>
+ <div class="foot"><svg viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#ff6b57"/><stop offset=".5" stop-color="#ff4d8d" stop-opacity=".6"/><stop offset="1" stop-color="#22d3c5"/></linearGradient></defs><path id="wv" d="M0 80C200 20 350 120 600 70S950 10 1200 60V110H0Z" fill="url(#w)" opacity=".35"><animate attributeName="d" dur="8s" repeatCount="indefinite" values="M0 80C200 20 350 120 600 70S950 10 1200 60V110H0Z;M0 60C200 100 350 30 600 80S950 90 1200 40V110H0Z;M0 80C200 20 350 120 600 70S950 10 1200 60V110H0Z"/></path><path d="M0 90C250 40 400 110 650 80S1000 40 1200 85" fill="none" stroke="url(#w)" stroke-width="3"/></svg><span><svg class='i'><use href='#i-pulse'/></svg> <b>Hirova</b> &nbsp;|&nbsp; Hire Smarter. Grow Faster.</span></div>
+</div>
+<div id="page" hidden></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const nav=[["<svg class='i'><use href='#i-home'/></svg>","Dashboard"],["<svg class='i'><use href='#i-briefcase'/></svg>","Jobs"],["<svg class='i'><use href='#i-users'/></svg>","Candidates"],["<svg class='i'><use href='#i-file'/></svg>","Applications","24"],["<svg class='i'><use href='#i-cal'/></svg>","Interviews"],["<svg class='i'><use href='#i-chart'/></svg>","Analytics"],["<svg class='i'><use href='#i-mail'/></svg>","Messages","5"],["<svg class='i'><use href='#i-spark'/></svg>","AI Assistant"],["<svg class='i'><use href='#i-gear'/></svg>","Settings"]];
+$("#nav").innerHTML=nav.map((n,i)=>`<button class="${i?"":"on"}"><i>${n[0]}</i>${n[1]}${n[2]?`<span class="bd">${n[2]}</span>`:""}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");toast(b.textContent.replace(/\d+$/,"").trim()+" page opens here");closeM()});
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)});
+function closeM(){$("#side").classList.remove("open");$("#scrim").classList.remove("on")}
+$("#mb").onclick=()=>{$("#side").classList.add("open");$("#scrim").classList.add("on")};$("#scrim").onclick=closeM;
+// stats
+const st=[["<svg class='i'><use href='#i-briefcase'/></svg>","Total Jobs",48,"+14%","#ff6b57","#3b1a2e"],["<svg class='i'><use href='#i-users'/></svg>","Total Candidates",3248,"+18%","#22d3c5","#0c3a3f"],["<svg class='i'><use href='#i-check'/></svg>","Hired",342,"+20%","#8b5cf6","#2d1d62"],["<svg class='i'><use href='#i-cal'/></svg>","Interviews Today",28,"+8%","#22d3c5","#0c3a3f"]];
+function spark(c){let p=[],y=40;for(let i=0;i<=20;i++){y=Math.max(6,Math.min(54,y-3+Math.sin(i*1.3)*7+Math.random()*3));p.push([i*10,y])}const d="M"+p.map(a=>a.join(",")).join(" L");return `<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="${d} L200 60 L0 60Z" fill="${c}" opacity=".15"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2"/></svg>`}
+$("#stats").innerHTML=st.map(s=>`<div class="card stat" style="background:linear-gradient(145deg,color-mix(in srgb,${s[4]} 14%,var(--c1)),var(--c2))"><div class="bx" style="background:color-mix(in srgb,${s[4]} 20%,transparent);color:${s[4]};border:1px solid ${s[4]}88;box-shadow:0 0 18px ${s[4]}55">${s[0]}</div><div><small>${s[1]}</small><strong data-n="${s[2]}">0</strong><span class="up">↑ ${s[3]}</span></div>${spark(s[4])}</div>`).join("");
+document.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);e.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)});
+// pipeline
+$("#pipe").innerHTML=[["Applied","2,480","#ff6b57"],["Screening","1,320","#a78bfa"],["Interview","892","#22d3c5"],["Offer","412","#22d3c5"],["Hired","342","#a78bfa"]].map(r=>`<li><span style="background:${r[2]}"></span>${r[0]}<b>${r[1]}</b></li>`).join("");
+const rg=["Last 6 Months","Last 3 Months","Last Year"];let ri=0;$("#range").onclick=()=>{ri=(ri+1)%3;$("#range").innerHTML=rg[ri]+" <svg class='i'><use href='#i-chev'/></svg>"};
+// chart
+const data={0:[[8,12,10,16,14,22,26],[5,9,8,12,11,17,20]],1:[[10,14,12,18,17,24,28],[6,10,11,14,13,18,22]],2:[[4,9,14,18,22,26,30],[2,6,10,13,17,20,25]]};
+function draw(k){const s=$("#chart"),W=520,H=210,L=34,B=24,days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let h="";[0,1,2,3].forEach(i=>{const y=10+(H-B-10)*i/3;h+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-dasharray="3 5"/><text x="2" y="${y+4}" style="fill:var(--mut)" font-size="11">${["3k","2k","1k","0"][i]}</text>`});
+days.forEach((d,i)=>h+=`<text x="${L+i*(W-L-10)/6}" y="${H-5}" style="fill:var(--mut)" font-size="11" text-anchor="middle">${d}</text>`);
+const cols=["#ff6b57","#22d3c5"];data[k].forEach((a,j)=>{const pts=a.map((v,i)=>[L+i*(W-L-10)/6,H-B-(v/30)*(H-B-10)]);const d="M"+pts.map(p=>p.join(",")).join(" L");h+=`<path d="${d} L${pts[6][0]},${H-B} L${L},${H-B}Z" fill="${cols[j]}" opacity=".12"/><path class="ln" d="${d}" fill="none" stroke="${cols[j]}" stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="transition:stroke-dashoffset 1.3s ease"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${cols[j]}"/>`).join("")});
+s.innerHTML=h;requestAnimationFrame(()=>requestAnimationFrame(()=>s.querySelectorAll(".ln").forEach(l=>l.style.strokeDashoffset=0)))}
+draw(1);document.querySelectorAll("#seg button").forEach((b,i)=>b.onclick=()=>{document.querySelectorAll("#seg button").forEach(x=>x.classList.remove("on"));b.classList.add("on");draw(i)});
+// skills
+$("#skills").innerHTML=[["<svg class='i'><use href='#i-atom'/></svg>","React",92,"#ff6b57"],["<svg class='i'><use href='#i-ts'/></svg>","TypeScript",87,"#c9c0d6"],["<svg class='i'><use href='#i-hex'/></svg>","Node.js",84,"#22d3c5"],["<svg class='i'><use href='#i-palette'/></svg>","UI/UX",78,"#a78bfa"],["<svg class='i'><use href='#i-code'/></svg>","Python",73,"#ff6b57"]].map(s=>`<div class="sk"><span>${s[0]}</span><span>${s[1]}</span><div><i data-w="${s[2]}" style="background:${s[3]}"></i></div><b>${s[2]}%</b></div>`).join("");
+// candidates, interviews
+$("#cands").innerHTML=[["Frontend Developer","2h ago","Shortlisted","t1"],["React Developer","3h ago","Interview","t2"],["UI/UX Designer","4h ago","Offered","t3"],["Full Stack Developer","5h ago","Applied","t4"]].map(c=>`<div class="cd"><span class="av"></span>${c[0]}<small>${c[1]}</small><span class="tag ${c[3]}">${c[2]}</span></div>`).join("");
+$("#ivs").innerHTML=[["24","Technical Interview","10:00 AM"],["26","HR Interview","11:30 AM"],["28","Final Round","02:00 PM"]].map(v=>`<div class="iv"><div class="d">${v[0]}<small>Nov</small></div>${v[1]}<span>${v[2]}</span><button class="join" data-t="Joining ${v[1]}…">Join</button></div>`).join("");
+setTimeout(()=>{document.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");$("#dn").style.strokeDashoffset=327*.06},300);
+
+const IC=n=>`<svg class='i'><use href='#i-${n}'/></svg>`;
+const T={Shortlisted:"t1",Interview:"t2",Offered:"t3",Applied:"t4",Open:"t1",Paused:"t4",Closed:"t3",Approved:"t1",Rejected:"t3",Pending:"t4"};
+const tg=s=>`<span class="tag ${T[s]||"t4"}">${s}</span>`;
+const ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
+const hue=n=>[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
+const avt=n=>`<span class="av2" style="background:linear-gradient(135deg,hsl(${hue(n)} 80% 62%),hsl(${(hue(n)+60)%360} 70% 42%))">${ini(n)}</span>`;
+const ST=["Applied","Shortlisted","Interview","Offered"];
+const D={jobs:[{t:"Frontend Developer",team:"Engineering",loc:"Remote",app:42,max:60,st:"Open"},{t:"React Developer",team:"Engineering",loc:"Karachi",app:67,max:80,st:"Open"},{t:"UI/UX Designer",team:"Design",loc:"Lahore",app:31,max:50,st:"Open"},{t:"Full Stack Developer",team:"Engineering",loc:"Remote",app:58,max:70,st:"Open"},{t:"Product Manager",team:"Product",loc:"Islamabad",app:24,max:40,st:"Paused"},{t:"Data Analyst",team:"Data",loc:"Remote",app:19,max:20,st:"Closed"}],
+cands:[{n:"Ayesha Khan",role:"Frontend Developer",sk:["React","TypeScript"],st:"Shortlisted",sc:94},{n:"Hamza Ali",role:"React Developer",sk:["React","Node.js"],st:"Interview",sc:89},{n:"Sara Ahmed",role:"UI/UX Designer",sk:["Figma","Research"],st:"Offered",sc:91},{n:"Bilal Raza",role:"Full Stack Developer",sk:["Node.js","MongoDB"],st:"Applied",sc:82},{n:"Noor Fatima",role:"Data Analyst",sk:["Python","SQL"],st:"Applied",sc:78},{n:"Usman Tariq",role:"Frontend Developer",sk:["Vue","CSS"],st:"Applied",sc:74}],
+apps:[{n:"Ayesha Khan",job:"Frontend Developer",st:"Pending"},{n:"Hamza Ali",job:"React Developer",st:"Pending"},{n:"Bilal Raza",job:"Full Stack Developer",st:"Approved"},{n:"Noor Fatima",job:"Data Analyst",st:"Rejected"}],
+ivs:[{d:"24 Nov",type:"Technical Interview",n:"Ayesha Khan",time:"10:00 AM"},{d:"26 Nov",type:"HR Interview",n:"Hamza Ali",time:"11:30 AM"},{d:"28 Nov",type:"Final Round",n:"Sara Ahmed",time:"02:00 PM"}],
+th:[{n:"Hamza Ali",m:[["them","Is the interview still on for Tuesday?"]]},{n:"Hiring team",m:[["them","New applicant for Frontend Developer."]]},{n:"Sara Ahmed",m:[["them","Thank you for the offer letter!"]]}]};
+const keys=["dashboard","jobs","candidates","applications","interviews","analytics","messages","ai","settings"];
+let cur="dashboard",ct=0,cf="All",typing=false,me="Bashir",chat=[["bot","Hi! I can search candidates, summarise jobs and check interviews."]];
+const th=()=>document.documentElement.dataset.theme||"dark";
+const qv=()=>$(".search input").value.trim().toLowerCase();
+const hit=o=>!qv()||JSON.stringify(o).toLowerCase().includes(qv());
+const hd=(t,s,a="")=>`<div class="pghd"><div><h1>${t}</h1><p>${s}</p></div>${a}</div>`;
+const kp=l=>`<div class="mt">${l.map(k=>`<div class="card"><small>${k[0]}</small><strong data-n="${k[1]}" data-s="${k[2]||""}">0</strong></div>`).join("")}</div>`;
+const none=`<div class="card empty">No matches found. Try a different search.</div>`;
+function cnt(r){r.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,sx=e.dataset.s||"",t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100);e.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString()+sx;if(k<1)requestAnimationFrame(f)})(t0)})}
+function fin(){setTimeout(()=>{document.querySelectorAll("#page [data-w]").forEach(e=>e.style.width=e.dataset.w+"%");document.querySelectorAll("#page [data-h]").forEach(e=>e.style.height=e.dataset.h+"%")},60);const c=document.querySelector("#chat,#mchat");if(c)c.scrollTop=c.scrollHeight}
+function view(k){
+ if(k=="jobs"){const L=D.jobs.map((j,i)=>[j,i]).filter(([j])=>hit(j));const n=s=>D.jobs.filter(j=>j.st==s).length;
+  return hd("Jobs","Manage open roles and track applicants",`<div class="row" style="margin:0"><input class="in" id="nj" placeholder="New job title" onkeydown="if(event.key=='Enter')addJob()"><button class="btn" onclick="addJob()">Add job</button></div>`)+kp([["Open roles",n("Open")],["Applicants",D.jobs.reduce((a,j)=>a+j.app,0)],["Paused",n("Paused")],["Closed",n("Closed")]])+(L.length?`<div class="cg">${L.map(([j,i])=>`<div class="card"><div class="h"><b>${j.t}</b>${tg(j.st)}</div><span class="ch">${j.team}</span><span class="ch">${j.loc}</span><div class="pb"><i data-w="${Math.round(j.app/j.max*100)}"></i></div><div class="h" style="margin:10px 0 0"><small class="mut">${j.app} of ${j.max} applicants</small><button class="sm" onclick="togJob(${i})">${j.st=="Open"?"Close role":"Reopen"}</button></div></div>`).join("")}</div>`:none)}
+ if(k=="candidates"){const L=D.cands.map((c,i)=>[c,i]).filter(([c])=>(cf=="All"||c.st==cf)&&hit(c));
+  return hd("Candidates","Review talent and move people through the pipeline")+`<div class="fl">${["All",...ST].map(x=>`<button class="${x==cf?"on":""}" onclick="cf='${x}';rr()">${x}</button>`).join("")}</div>`+(L.length?`<div class="cg">${L.map(([c,i])=>`<div class="card"><div style="display:flex;gap:12px;align-items:center">${avt(c.n)}<div style="min-width:0"><b>${c.n}</b><br><small class="mut">${c.role}</small></div><span style="margin-left:auto">${tg(c.st)}</span></div><div>${c.sk.map(s=>`<span class="ch">${s}</span>`).join("")}</div><div class="h" style="margin:12px 0 0"><small class="mut">AI match</small><b>${c.sc}%</b></div><div class="pb"><i data-w="${c.sc}"></i></div><div class="row" style="margin:12px 0 0"><button class="sm" onclick="adv(${i})" ${c.st=="Offered"?"disabled":""}>Next stage</button><button class="sm" onclick="msgTo('${c.n}')">Message</button></div></div>`).join("")}</div>`:none)}
+ if(k=="applications"){const n=s=>D.apps.filter(a=>a.st==s).length;
+  return hd("Applications","Approve or reject incoming applications")+kp([["Pending",n("Pending")],["Approved",n("Approved")],["Rejected",n("Rejected")]])+`<div class="board">${["Pending","Approved","Rejected"].map(c=>{const L=D.apps.map((a,i)=>[a,i]).filter(([a])=>a.st==c&&hit(a));return `<div class="card"><h3>${c}<span class="ch" style="margin:0">${L.length}</span></h3>${L.map(([a,i])=>`<div class="kc"><div style="display:flex;gap:10px;align-items:center">${avt(a.n)}<div><b>${a.n}</b><br><small class="mut">${a.job}</small></div></div><div class="row" style="margin:10px 0 0">${c=="Pending"?`<button class="sm" onclick="setApp(${i},'Approved')">Approve</button><button class="sm" onclick="setApp(${i},'Rejected')">Reject</button>`:`<button class="sm" onclick="setApp(${i},'Pending')">Move back</button>`}</div></div>`).join("")||`<p class="mut">Nothing here yet.</p>`}</div>`}).join("")}</div>`}
+ if(k=="interviews"){const L=D.ivs.map((v,i)=>[v,i]).filter(([v])=>hit(v));
+  return hd("Interviews","Schedule and join upcoming interviews")+kp([["Scheduled",D.ivs.length],["This week",Math.min(3,D.ivs.length)],["Completed",64]])+`<div class="card"><div class="h"><b>Schedule an interview</b></div><div class="row"><input class="in" id="ic" placeholder="Candidate name"><select class="in" id="it"><option>Technical Interview</option><option>HR Interview</option><option>Final Round</option></select><input class="in" id="id" type="date"><input class="in" id="itm" type="time" value="10:00"><button class="btn" onclick="addIv()">Schedule</button></div></div><div class="card" style="margin-top:14px"><div class="h"><b>Upcoming</b></div><div class="tl">${L.map(([v,i])=>`<div class="tli"><div class="iv" style="padding:0;gap:12px;flex:1;min-width:220px"><div class="d">${v.d.split(" ")[0]}<small>${v.d.split(" ")[1]}</small></div><div><b>${v.type}</b><br><small class="mut">${v.n}</small></div><span>${v.time}</span></div><button class="join" data-t="Joining ${v.type}…">Join</button><button class="sm" onclick="delIv(${i})">Cancel</button></div>`).join("")||`<p class="mut">No interviews scheduled.</p>`}</div></div>`}
+ if(k=="analytics"){const M=[["Jun",18],["Jul",24],["Aug",21],["Sep",33],["Oct",40],["Nov",48]];
+  return hd("Analytics","How your hiring is performing")+kp([["Time to hire",18," days"],["Offer acceptance",86,"%"],["Cost per hire",1240,""],["Active pipelines",48,""]])+`<div class="cg2"><div class="card"><div class="h"><b>Hires per month</b></div><div class="bars">${M.map(m=>`<div class="bar"><b>${m[1]}</b><i data-h="${Math.round(m[1]/48*85)}"></i><small>${m[0]}</small></div>`).join("")}</div></div><div class="card"><div class="h"><b>Where candidates come from</b></div>${[["LinkedIn",48,"#ff6b57"],["Referrals",24,"#22d3c5"],["Job boards",18,"#a78bfa"],["Company site",10,"#ff4d8d"]].map(s=>`<div class="sk" style="grid-template-columns:90px 1fr 42px"><span>${s[0]}</span><div><i data-w="${s[1]}" style="background:${s[2]}"></i></div><b>${s[1]}%</b></div>`).join("")}</div></div>`}
+ if(k=="messages"){const t=D.th[ct];
+  return hd("Messages","Talk with candidates and your team")+`<div class="msgw"><div class="card tlst">${D.th.map((x,i)=>`<button class="${i==ct?"on":""}" onclick="ct=${i};rr()">${avt(x.n)}<div><b>${x.n}</b><small>${x.m[x.m.length-1][1]}</small></div></button>`).join("")}</div><div class="card" style="display:flex;flex-direction:column"><div class="h"><b>${t.n}</b></div><div class="chat" id="mchat" style="flex:1;max-height:340px">${t.m.map(m=>`<div class="bb ${m[0]=="me"?"me":""}">${m[1]}</div>`).join("")}${typing?`<div class="bb"><span class="dots"><i></i><i></i><i></i></span></div>`:""}</div><div class="row" style="margin:0"><input class="in" id="nm" placeholder="Write a message…" onkeydown="if(event.key=='Enter')sendMsg()"><button class="btn" onclick="sendMsg()">${IC("send")} Send</button></div></div></div>`}
+ if(k=="ai")return hd("AI Assistant","Ask questions about your hiring data")+`<div class="card"><div class="sug">${["Top candidate","React candidates","Upcoming interviews","Open jobs"].map(x=>`<button class="sm" onclick="askQ('${x}')">${x}</button>`).join("")}</div><div class="chat" id="chat">${chat.map(c=>`<div class="bb ${c[0]=="me"?"me":""}">${c[1]}</div>`).join("")}${typing?`<div class="bb"><span class="dots"><i></i><i></i><i></i></span></div>`:""}</div><div class="row" style="margin:0"><input class="in" id="qa" placeholder="Ask about candidates, jobs…" onkeydown="if(event.key=='Enter')askQ()"><button class="btn" onclick="askQ()">${IC("send")} Ask</button></div></div>`;
+ if(k=="settings")return hd("Settings","Profile, appearance and notifications")+`<div class="card" style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${avt(me)}<div><b>${me}</b><br><small class="mut">Talent acquisition lead</small></div></div><div class="card" style="margin-bottom:14px"><div class="h"><b>Appearance</b></div><div class="fl" style="margin:0"><button class="${th()=="dark"?"on":""}" onclick="setTheme('dark')">Dark</button><button class="${th()=="light"?"on":""}" onclick="setTheme('light')">Light</button></div></div><div class="card"><div class="h"><b>Profile and notifications</b></div><div class="row"><input class="in" id="sn" value="${me}" aria-label="Display name"></div>${["Email alerts","Interview reminders","AI suggestions"].map(x=>`<div class="tg"><span>${x}</span><label class="sw"><input type="checkbox" checked><span></span></label></div>`).join("")}<button class="btn" style="margin-top:14px" onclick="saveS()">Save changes</button></div>`;
+ return "";
+}
+function rr(){const a=document.activeElement,id=a&&a.id,v=a&&a.value;$("#page").innerHTML=view(cur);fin();if(id){const e=document.getElementById(id);if(e){e.focus();if(v!=null&&e.tagName=="INPUT")e.value=v}}}
+function go(k){
+ if(!keys.includes(k))k="dashboard";cur=k;
+ document.querySelectorAll("#nav button").forEach((b,i)=>b.classList.toggle("on",keys[i]==k));
+ $("#dash").hidden=k!="dashboard";$("#page").hidden=k=="dashboard";
+ if(k!="dashboard"){const p=$("#page");p.classList.remove("in");p.innerHTML=view(k);void p.offsetWidth;p.classList.add("in");setTimeout(()=>p.classList.remove("in"),1200);fin();cnt(p)}
+ if(location.hash.slice(1)!=k)location.hash=k;
+ window.scrollTo({top:0});
+}
+function addJob(){const v=$("#nj").value.trim();if(!v)return toast("Enter a job title first");D.jobs.unshift({t:v,team:"New",loc:"Remote",app:0,max:30,st:"Open"});go("jobs");toast("Job added")}
+function togJob(i){const j=D.jobs[i];j.st=j.st=="Open"?"Closed":"Open";rr()}
+function adv(i){const c=D.cands[i],x=ST.indexOf(c.st);if(x<ST.length-1){c.st=ST[x+1];toast(c.n+" moved to "+c.st)}rr()}
+function msgTo(n){let i=D.th.findIndex(t=>t.n==n);if(i<0){D.th.unshift({n,m:[["them","Hi, thanks for reaching out."]]});i=0}ct=i;go("messages")}
+function setApp(i,s){D.apps[i].st=s;rr();toast(D.apps[i].n+": "+s)}
+function addIv(){const n=$("#ic").value.trim();if(!n)return toast("Enter a candidate name");const dv=$("#id").value,d=dv?new Date(dv+"T00:00").toLocaleDateString("en",{day:"numeric",month:"short"}):"30 Nov",tv=$("#itm").value||"10:00";D.ivs.push({d,type:$("#it").value,n,time:new Date("2000-01-01T"+tv).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})});go("interviews");toast("Interview scheduled")}
+function delIv(i){D.ivs.splice(i,1);rr()}
+function sendMsg(){const e=$("#nm"),v=e.value.trim();if(!v)return;D.th[ct].m.push(["me",v]);e.value="";typing=true;rr();const c=ct;setTimeout(()=>{typing=false;D.th[c].m.push(["them",["Thanks, that works for me.","Great, talk soon!","Noted, I’ll confirm shortly."][Math.floor(Math.random()*3)]]);if(cur=="messages")rr()},1200)}
+function reply(q){const l=q.toLowerCase();
+ if(l.includes("react")){const c=D.cands.filter(c=>c.sk.includes("React"));return `I found ${c.length} React candidates: ${c.map(x=>x.n+" ("+x.st+")").join(", ")}.`}
+ if(l.includes("interview"))return D.ivs.length?`You have ${D.ivs.length} interviews scheduled. Next up: ${D.ivs[0].type} with ${D.ivs[0].n} at ${D.ivs[0].time}.`:"No interviews are scheduled right now.";
+ if(l.includes("job")||l.includes("role"))return `There are ${D.jobs.filter(j=>j.st=="Open").length} open roles and ${D.jobs.reduce((a,j)=>a+j.app,0)} applicants in total.`;
+ if(l.includes("top")||l.includes("best")){const c=[...D.cands].sort((a,b)=>b.sc-a.sc)[0];return `${c.n} has the highest match score at ${c.sc}% for ${c.role}.`}
+ return "I can search candidates, summarise jobs and check interviews. Try one of the suggestions above."}
+function askQ(q){const e=$("#qa");q=q||(e&&e.value.trim());if(!q)return;if(e)e.value="";chat.push(["me",q]);typing=true;rr();setTimeout(()=>{typing=false;chat.push(["bot",reply(q)]);if(cur=="ai")rr()},1000)}
+function saveS(){const v=$("#sn").value.trim();if(v)me=v;rr();toast("Settings saved")}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("hv-theme",t)}catch(e){}const u=document.querySelector("#tbtn use");if(u)u.setAttribute("href","#i-"+(t=="light"?"moon":"sun"));if(cur=="settings")rr()}
+document.querySelectorAll("#nav button").forEach((b,i)=>b.onclick=()=>{go(keys[i]);closeM()});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);closeM()}});
+$(".search input").addEventListener("input",()=>{if(["jobs","candidates","applications","interviews"].includes(cur))rr()});
+$(".search input").addEventListener("keydown",e=>{if(e.key=="Enter"&&cur=="dashboard")go("candidates")});
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+$('#tbtn').onclick=()=>setTheme(th()=='dark'?'light':'dark');
+let sv=null;try{sv=localStorage.getItem('hv-theme')}catch(e){}
+setTheme(sv||'dark');
+if(location.hash.length>1)go(location.hash.slice(1));
+</script>
+</body>
+</html>
